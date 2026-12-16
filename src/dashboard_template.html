@@ -21,15 +21,16 @@
   .tab.active { background:var(--card); color:var(--accent); font-weight:600; }
   main { padding:0 24px 24px; }
   .page { display:none; } .page.active { display:block; }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:12px 0; }
+  .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin:12px 0; }
   .kpi { background:var(--card); border-radius:6px; padding:14px 16px; border-left:4px solid var(--accent); box-shadow:0 1px 2px rgba(0,0,0,.06); }
-  .kpi .v { font-size:24px; font-weight:600; } .kpi .l { font-size:12px; color:var(--muted); margin-top:2px; }
+  .kpi .v { font-size:22px; font-weight:600; } .kpi .l { font-size:12px; color:var(--muted); margin-top:2px; }
   .grid { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; }
   .card { background:var(--card); border-radius:6px; padding:8px; box-shadow:0 1px 2px rgba(0,0,0,.06); min-height:360px; }
   .note { font-size:12px; color:var(--muted); padding:8px 4px; line-height:1.5; }
   table { border-collapse:collapse; width:100%; font-size:13px; } th,td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
   footer { font-size:11px; color:var(--muted); padding:12px 24px; }
-  @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
+  @media (max-width:1100px){ .kpis{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:900px){ .grid{ grid-template-columns:1fr; } .kpis{ grid-template-columns:repeat(2,1fr); } }
 </style>
 </head>
 <body>
@@ -90,7 +91,10 @@ const ratio = {
   enpc:  a => { const [n,d]=sumBoth(a,'pe','pop'); return d? n*1e9/d : null; },
 };
 const label = {ren:'Renewables %', co2pc:'CO₂ t/person', gdppc:'GDP per capita US$', int:'kg CO₂ per US$', enpc:'kWh per person'};
-const scale = {ren:'YlGn', co2pc:'YlOrRd', gdppc:'Blues', int:'PuRd', enpc:'Oranges'};
+const seq = (a,b) => [[0,a],[1,b]];
+const scale = {ren:[[0,'#f7fcb9'],[0.5,'#78c679'],[1,'#004529']], co2pc:[[0,'#ffffcc'],[0.5,'#fd8d3c'],[1,'#800026']],
+  gdppc:[[0,'#eff3ff'],[0.5,'#6baed6'],[1,'#08306b']], int:[[0,'#f1eef6'],[0.5,'#df65b0'],[1,'#67001f']],
+  enpc:[[0,'#fff5eb'],[0.5,'#fd8d3c'],[1,'#7f2704']]};
 const fmt = (v,d=1) => v==null ? '–' : v.toLocaleString(undefined,{maximumFractionDigits:d});
 const cfg = {displayModeBar:false, responsive:true};
 const lay = t => ({title:{text:t,font:{size:14},x:0.02}, margin:{l:50,r:10,t:40,b:40}, paper_bgcolor:'#fff', plot_bgcolor:'#fff', font:{family:'Segoe UI, sans-serif', size:11}});
@@ -135,7 +139,7 @@ function render(){
 
   const sc = cur.filter(r=>r.gdp && r.co2 && r.pop);
   Plotly.react('scatter', [{type:'scatter', mode:'markers', x:sc.map(r=>r.gdp/r.pop), y:sc.map(r=>r.co2*1e6/r.pop),
-    text:sc.map(r=>r.name), marker:{size:sc.map(r=>Math.max(5,Math.sqrt(r.pop)/900)), color:sc.map(r=>ratio.ren([r])), colorscale:'YlGn',
+    text:sc.map(r=>r.name), marker:{size:sc.map(r=>Math.max(5,Math.sqrt(r.pop)/900)), color:sc.map(r=>ratio.ren([r])), colorscale:scale.ren,
     colorbar:{title:{text:'Ren %',side:'right'},thickness:10}, line:{color:'#fff',width:0.5}, opacity:0.85},
     hovertemplate:'%{text}<br>GDP pc $%{x:,.0f}<br>CO₂ %{y:.2f} t<extra></extra>'}],
     {...lay(`Wealth vs emissions, ${y} (bubble = population)`), xaxis:{type:'log',title:'GDP per capita (US$, log)'}, yaxis:{type:'log',title:'CO₂ t/person (log)'}}, cfg);
