@@ -24,7 +24,7 @@
 - **Renewable hot spots** (High-High, 25 countries) are in East and Southern Africa, Central America, the Southern Cone of South America and the Nordics. These are mostly hydro-rich regions, not the richest ones. **Cold spots** (Low-Low, 27 countries) are the Gulf states, the Sahel, the Caribbean islands and maritime Southeast Asia.
 - **Wealth does not predict renewables.** Spearman ρ between GDP per capita and renewable share is −0.10. The bivariate Moran's I between a country's GDP and its neighbours' renewable share is −0.08 (p = 0.11, not significant). Renewables follow resource endowment and policy, not income.
 - **Wealth does predict emissions.** OLS `log CO₂pc ~ log GDPpc + renewables %` gives R² = 0.77. Each 10-fold rise in GDP per capita goes with about 6.4× more CO₂ per person (slope 0.80 in log10 terms). The **residuals are spatially autocorrelated** (Moran's I = 0.34, p = 0.001), so the next step is a spatial-lag or spatial-error model (for example `spreg.ML_Lag`).
-- **Pakistan** (33% renewables, mostly hydro) is a **Low-High outlier**: its renewable share is below that of its hydro-dominated neighbours (Afghanistan, Tajikistan, Nepal and others). That points to an investment gap in solar and wind relative to the region's resource base.
+- **Pakistan** (33% renewables, mostly hydro) is a **Low-High outlier**: its share is well below that of most of its nearest neighbours: Afghanistan, Tajikistan, Kyrgyzstan and Nepal, which get 86–100% of their electricity from renewables, mostly hydro. That points to an investment gap in solar and wind relative to the region's resource base.
 
 | Correlation matrix | Wealth vs emissions |
 |---|---|
