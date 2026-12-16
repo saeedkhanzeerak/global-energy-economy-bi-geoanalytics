@@ -1,0 +1,24 @@
+Countries with complete 2023 data: 187
+                  indicator  morans_I  z_sim  p_sim
+         log GDP per capita     0.618  16.42  0.001
+      log energy per capita     0.615  16.81  0.001
+         log CO₂ per capita     0.585  15.35  0.001
+Renewables % of electricity     0.284   7.57  0.001
+      Grid carbon intensity     0.280   7.25  0.001
+lisa
+Not significant    123
+Low-Low             27
+High-High           25
+Low-High            10
+High-Low             2
+High-High: Zimbabwe, Zambia, Uruguay, Uganda, Sweden, Rwanda, Paraguay, Panama, Norway, Nicaragua, Netherlands, Mozambique, Kenya, Italy, Honduras, Guatemala, Finland, Ethiopia, El Salvador, Ecuador, Costa Rica, Chile, Burundi, Belize, Angola
+Low-Low: Bermuda, Turks and Caicos Is., United Arab Emirates, Timor-Leste, Saudi Arabia, St. Vin. and Gren., Saint Lucia, St. Kitts and Nevis, Qatar, Philippines, Papua New Guinea, Oman, Niger, Mauritania, Mali, Libya, Kuwait, Iran, Indonesia, Haiti, Grenada, Dominican Rep., Dominica, Barbados, Bahrain, Bahamas, Antigua and Barb.
+Bivariate Moran (GDP pc x lag renewables): I=-0.078, p=0.110
+OLS: b_gdp=0.803, b_ren=-0.0036, R2=0.766; residual Moran I=0.343, p=0.001
+                             log GDP per capita  Renewables % of electricity  log CO₂ per capita  log energy per capita  Grid carbon intensity
+log GDP per capita                         1.00                        -0.10                0.85                   0.91                  -0.01
+Renewables % of electricity               -0.10                         1.00               -0.29                  -0.19                  -0.90
+log CO₂ per capita                         0.85                        -0.29                1.00                   0.96                   0.24
+log energy per capita                      0.91                        -0.19                0.96                   1.00                   0.10
+Grid carbon intensity                     -0.01                        -0.90                0.24                   0.10                   1.00
+Pakistan: [{'renewables_share_pct': 33.19, 'lisa': 'Low-High', 'gdp_per_capita': 1360.32, 'co2_t_per_capita': 0.86}]

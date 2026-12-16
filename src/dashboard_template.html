@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Energy–Economy BI & Geo-Analytics | M. Saeed Akhtar</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  :root { --bg:#f3f2f1; --card:#ffffff; --ink:#252423; --muted:#605e5c; --accent:#0f6cbd; --line:#e1dfdd; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#1b1a19; color:#fff; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  header span { font-size:12px; color:#c8c6c4; }
+  .filters { display:flex; gap:18px; padding:12px 24px; background:var(--card); border-bottom:1px solid var(--line); flex-wrap:wrap; align-items:center; }
+  .filters label { font-size:12px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  select, input[type=range] { font:inherit; font-size:13px; padding:4px 6px; min-width:180px; }
+  .yearval { font-weight:600; color:var(--accent); }
+  .tabs { display:flex; gap:4px; padding:10px 24px 0; }
+  .tab { padding:8px 16px; background:#e1dfdd; border:none; border-radius:4px 4px 0 0; cursor:pointer; font:inherit; font-size:13px; }
+  .tab.active { background:var(--card); color:var(--accent); font-weight:600; }
+  main { padding:0 24px 24px; }
+  .page { display:none; } .page.active { display:block; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:12px 0; }
+  .kpi { background:var(--card); border-radius:6px; padding:14px 16px; border-left:4px solid var(--accent); box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .kpi .v { font-size:24px; font-weight:600; } .kpi .l { font-size:12px; color:var(--muted); margin-top:2px; }
+  .grid { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; }
+  .card { background:var(--card); border-radius:6px; padding:8px; box-shadow:0 1px 2px rgba(0,0,0,.06); min-height:360px; }
+  .note { font-size:12px; color:var(--muted); padding:8px 4px; line-height:1.5; }
+  table { border-collapse:collapse; width:100%; font-size:13px; } th,td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  footer { font-size:11px; color:var(--muted); padding:12px 24px; }
+  @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Global Energy–Economy BI &amp; Geo-Analytics</h1>
+  <span>World Bank WDI · Energy Institute / Ember · Global Carbon Project · Natural Earth</span>
+</header>
+<div class="filters">
+  <label>Year <span class="yearval" id="yv"></span><input type="range" id="year" min="2000" max="2024" value="2023"></label>
+  <label>Region<select id="region"></select></label>
+  <label>Income group<select id="income"></select></label>
+  <label>Map metric<select id="metric">
+    <option value="ren">Renewables % of electricity</option>
+    <option value="co2pc">CO₂ per capita (t)</option>
+    <option value="gdppc">GDP per capita (US$)</option>
+    <option value="int">Carbon intensity (kg CO₂ / US$)</option>
+    <option value="enpc">Energy per capita (kWh)</option>
+  </select></label>
+</div>
+<div class="tabs">
+  <button class="tab active" data-p="overview">Executive overview</button>
+  <button class="tab" data-p="geo">Geospatial correlation</button>
+</div>
+<main>
+  <section class="page active" id="overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card" id="map"></div>
+      <div class="card" id="bar"></div>
+      <div class="card" id="trend"></div>
+      <div class="card" id="scatter"></div>
+    </div>
+  </section>
+  <section class="page" id="geo">
+    <div class="grid" style="margin-top:12px">
+      <div class="card" id="lisa"></div>
+      <div class="card"><div class="note"><b>Global Moran's I, 2023</b> (KNN k = 6, 999 permutations). Values near 1 mean neighbouring countries have similar values; values near 0 mean no spatial pattern.</div><table id="moran"></table>
+        <div class="note">Wealth, energy use and emissions are strongly clustered in space (I ≈ 0.6). Renewable share is clustered too, but more weakly (I ≈ 0.28), because it follows hydro resources and policy rather than income. An OLS model of CO₂ per capita leaves spatially autocorrelated residuals (I = 0.34, p = 0.001), so a spatial-lag or spatial-error model is the right next step.</div></div>
+    </div>
+  </section>
+</main>
+<footer>Built by Muhammad Saeed Akhtar, GIS &amp; Remote Sensing Specialist · GeoVarix Solutions LLC · <a href="https://github.com/saeedkhanzeerak/global-energy-economy-bi-geoanalytics">Source on GitHub</a>. Ratios are recomputed from summed base values, not averaged.</footer>
+<script>
+const D = __DATA__;
+const C = D.cols, idx = Object.fromEntries(C.map((c,i)=>[c,i]));
+const rows = D.rows.map(r => ({iso:r[0], year:r[1], pop:r[idx.population], gdp:r[idx.gdp_usd], co2:r[idx.co2_mt], gen:r[idx.elec_generation_twh], ren:r[idx.renewables_twh], pe:r[idx.primary_energy_twh], name:D.countries[r[0]][0], region:D.countries[r[0]][1], income:D.countries[r[0]][2]}));
+const uniq = k => [...new Set(rows.map(r=>r[k]))].sort();
+const fill = (id, vals) => { const s=document.getElementById(id); s.innerHTML='<option value="">All</option>'+vals.map(v=>`<option>${v}</option>`).join(''); };
+fill('region', uniq('region')); fill('income', uniq('income'));
+const $ = id => document.getElementById(id);
+const sum = (a,k) => a.reduce((s,r)=> s + (r[k] ?? 0), 0);
+const sumBoth = (a,k1,k2) => { const b=a.filter(r=>r[k1]!=null && r[k2]!=null); return [sum(b,k1), sum(b,k2)]; };
+const ratio = {
+  ren:   a => { const [n,d]=sumBoth(a,'ren','gen'); return d? 100*n/d : null; },
+  co2pc: a => { const [n,d]=sumBoth(a,'co2','pop'); return d? n*1e6/d : null; },
+  gdppc: a => { const [n,d]=sumBoth(a,'gdp','pop'); return d? n/d : null; },
+  int:   a => { const [n,d]=sumBoth(a,'co2','gdp'); return d? n*1e9/d : null; },
+  enpc:  a => { const [n,d]=sumBoth(a,'pe','pop'); return d? n*1e9/d : null; },
+};
+const label = {ren:'Renewables %', co2pc:'CO₂ t/person', gdppc:'GDP per capita US$', int:'kg CO₂ per US$', enpc:'kWh per person'};
+const scale = {ren:'YlGn', co2pc:'YlOrRd', gdppc:'Blues', int:'PuRd', enpc:'Oranges'};
+const fmt = (v,d=1) => v==null ? '–' : v.toLocaleString(undefined,{maximumFractionDigits:d});
+const cfg = {displayModeBar:false, responsive:true};
+const lay = t => ({title:{text:t,font:{size:14},x:0.02}, margin:{l:50,r:10,t:40,b:40}, paper_bgcolor:'#fff', plot_bgcolor:'#fff', font:{family:'Segoe UI, sans-serif', size:11}});
+
+function filtered(year){ const rg=$('region').value, ic=$('income').value;
+  return rows.filter(r => (year==null || r.year==year) && (!rg || r.region==rg) && (!ic || r.income==ic)); }
+
+function render(){
+  const y = +$('year').value, m = $('metric').value; $('yv').textContent = y;
+  const cur = filtered(y), prev = filtered(y-1);
+  const dRen = ratio.ren(cur) - ratio.ren(prev);
+  $('kpis').innerHTML = [
+    [fmt(ratio.ren(cur))+'%', `Renewables share of electricity (${dRen>=0?'+':''}${fmt(dRen)} pp YoY)`],
+    [fmt(sum(cur,'co2'),0)+' Mt', 'Fossil CO₂ emissions'],
+    ['$'+fmt(sum(cur,'gdp')/1e12,1)+' tn', 'GDP (current US$)'],
+    [fmt(ratio.co2pc(cur),2)+' t', 'CO₂ per capita'],
+    [fmt(ratio.int(cur),3), 'kg CO₂ per US$ of GDP'],
+    [new Set(cur.filter(r=>r.gen!=null).map(r=>r.iso)).size, 'Countries reporting'],
+  ].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+  const per = cur.map(r=>({...r, v: ratio[m]([r])})).filter(r=>r.v!=null && isFinite(r.v));
+  Plotly.react('map', [{type:'choropleth', locations:per.map(r=>r.iso), z:per.map(r=>r.v), text:per.map(r=>r.name),
+    colorscale:scale[m], reversescale:false, marker:{line:{color:'#fff',width:0.3}},
+    colorbar:{title:{text:label[m],side:'right'}, thickness:10},
+    hovertemplate:'%{text}<br>'+label[m]+': %{z:,.2f}<extra></extra>'}],
+    {...lay(`${label[m]} by country, ${y}`), geo:{projection:{type:'equal earth'}, showframe:false, showcoastlines:false, bgcolor:'#fff'}, margin:{l:0,r:0,t:40,b:0}}, cfg);
+
+  const top = per.filter(r=>r.pop>1e6).sort((a,b)=>b.v-a.v).slice(0,15).reverse();
+  Plotly.react('bar', [{type:'bar', orientation:'h', x:top.map(r=>r.v), y:top.map(r=>r.name),
+    marker:{color:top.map(r=>r.iso=='PAK'?'#d13438':'#0f6cbd')}, hovertemplate:'%{y}: %{x:,.2f}<extra></extra>'}],
+    {...lay(`Top 15 by ${label[m]} (population > 1 M)`), margin:{l:120,r:10,t:40,b:30}}, cfg);
+
+  const years = [...Array(25).keys()].map(i=>2000+i);
+  const all = filtered(null); const by = {}; all.forEach(r=>{(by[r.year] ??= []).push(r)});
+  const ser = k => years.map(yy => by[yy] ? ratio[k](by[yy]) : null);
+  const ser0 = s => { const b=s.find(v=>v!=null); return s.map(v=> v==null?null:100*v/b); };
+  Plotly.react('trend', [
+    {x:years, y:ser0(years.map(yy=>by[yy]?sum(by[yy],'gdp'):null)), name:'GDP', line:{color:'#107c10'}},
+    {x:years, y:ser0(years.map(yy=>by[yy]?sum(by[yy],'co2'):null)), name:'CO₂', line:{color:'#d13438'}},
+    {x:years, y:ser0(ser('ren')), name:'Renewables share', line:{color:'#0f6cbd'}}],
+    {...lay('Indexed trends (2000 = 100), current filter'), legend:{orientation:'h', y:-0.2}, shapes:[{type:'line',x0:y,x1:y,yref:'paper',y0:0,y1:1,line:{dash:'dot',color:'#999'}}]}, cfg);
+
+  const sc = cur.filter(r=>r.gdp && r.co2 && r.pop);
+  Plotly.react('scatter', [{type:'scatter', mode:'markers', x:sc.map(r=>r.gdp/r.pop), y:sc.map(r=>r.co2*1e6/r.pop),
+    text:sc.map(r=>r.name), marker:{size:sc.map(r=>Math.max(5,Math.sqrt(r.pop)/900)), color:sc.map(r=>ratio.ren([r])), colorscale:'YlGn',
+    colorbar:{title:{text:'Ren %',side:'right'},thickness:10}, line:{color:'#fff',width:0.5}, opacity:0.85},
+    hovertemplate:'%{text}<br>GDP pc $%{x:,.0f}<br>CO₂ %{y:.2f} t<extra></extra>'}],
+    {...lay(`Wealth vs emissions, ${y} (bubble = population)`), xaxis:{type:'log',title:'GDP per capita (US$, log)'}, yaxis:{type:'log',title:'CO₂ t/person (log)'}}, cfg);
+}
+
+function renderGeo(){
+  const cat = {'High-High':'#d7191c','Low-Low':'#2c7bb6','High-Low':'#fdae61','Low-High':'#abd9e9','Not significant':'#e6e6e6'};
+  const keys = Object.keys(cat);
+  const isos = Object.keys(D.lisa);
+  Plotly.react('lisa', [{type:'choropleth', locations:isos, z:isos.map(i=>keys.indexOf(D.lisa[i])), text:isos.map(i=>`${D.countries[i][0]}: ${D.lisa[i]}`),
+    colorscale: keys.map((k,i)=>[[i/keys.length,cat[k]],[(i+1)/keys.length,cat[k]]]).flat(), zmin:0, zmax:keys.length,
+    showscale:false, marker:{line:{color:'#fff',width:0.3}}, hovertemplate:'%{text}<extra></extra>'}],
+    {...lay('LISA clusters: renewable electricity share, 2023 (p < 0.05)'), geo:{projection:{type:'equal earth'},showframe:false,showcoastlines:false},
+     margin:{l:0,r:0,t:40,b:0}, annotations:[{text:keys.map(k=>`<span style="color:${cat[k]}">■</span> ${k}`).join('   '), showarrow:false, x:0.5, y:-0.02, xref:'paper', yref:'paper'}]}, cfg);
+  $('moran').innerHTML = '<tr><th>Indicator</th><th>Moran\'s I</th><th>z</th><th>p</th></tr>' +
+    D.moran.map(r=>`<tr><td>${r.indicator}</td><td>${r.morans_I}</td><td>${r.z_sim}</td><td>${r.p_sim}</td></tr>`).join('');
+}
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab,.page').forEach(e=>e.classList.remove('active'));
+  b.classList.add('active'); $(b.dataset.p).classList.add('active');
+  if (b.dataset.p=='geo') renderGeo(); window.dispatchEvent(new Event('resize'));
+});
+['year','region','income','metric'].forEach(id => $(id).addEventListener('input', render));
+render();
+</script>
+</body>
+</html>

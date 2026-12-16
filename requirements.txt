@@ -1,0 +1,6 @@
+geopandas>=0.14
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+libpysal>=4.10
+esda>=2.5

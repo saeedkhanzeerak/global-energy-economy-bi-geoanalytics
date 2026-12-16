@@ -1,0 +1,6 @@
+,log GDP per capita,Renewables % of electricity,log CO₂ per capita,log energy per capita,Grid carbon intensity
+log GDP per capita,1.0,-0.102,0.848,0.91,-0.006
+Renewables % of electricity,-0.102,1.0,-0.293,-0.194,-0.896
+log CO₂ per capita,0.848,-0.293,1.0,0.96,0.243
+log energy per capita,0.91,-0.194,0.96,1.0,0.098
+Grid carbon intensity,-0.006,-0.896,0.243,0.098,1.0

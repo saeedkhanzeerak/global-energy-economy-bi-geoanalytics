@@ -1,0 +1,62 @@
+// =====================================================================
+// Global Energy-Economy BI model: DAX measures
+// Tables: fact_country_year (grain country x year), dim_country, dim_year
+// Relationships: fact[iso3] *-1 dim_country[iso3]; fact[year] *-1 dim_year[year]
+// Ratios are recomputed from additive columns so they aggregate correctly
+// across regions, income groups and years (never average a ratio).
+// =====================================================================
+
+Total Population = SUM ( fact_country_year[population] )
+Total GDP (US$) = SUM ( fact_country_year[gdp_usd] )
+Total CO2 (Mt) = SUM ( fact_country_year[co2_mt] )
+Electricity Generation (TWh) = SUM ( fact_country_year[elec_generation_twh] )
+Renewable Generation (TWh) = SUM ( fact_country_year[renewables_twh] )
+Solar + Wind (TWh) = SUM ( fact_country_year[solar_twh] ) + SUM ( fact_country_year[wind_twh] )
+
+GDP per Capita = DIVIDE ( [Total GDP (US$)], [Total Population] )
+CO2 per Capita (t) = DIVIDE ( [Total CO2 (Mt)] * 1e6, [Total Population] )
+Carbon Intensity (kg/US$) = DIVIDE ( [Total CO2 (Mt)] * 1e9, [Total GDP (US$)] )
+Renewables Share % = DIVIDE ( [Renewable Generation (TWh)], [Electricity Generation (TWh)] )
+Solar + Wind Share % = DIVIDE ( [Solar + Wind (TWh)], [Electricity Generation (TWh)] )
+
+// ---- Time intelligence (integer year column; no date table needed)
+Renewables Share % PY =
+VAR _y = MAX ( dim_year[year] )
+RETURN CALCULATE ( [Renewables Share %], REMOVEFILTERS ( dim_year ), dim_year[year] = _y - 1 )
+
+Renewables Share Δ pp YoY = ( [Renewables Share %] - [Renewables Share % PY] ) * 100
+
+CO2 (Mt) 2015 Baseline =
+CALCULATE ( [Total CO2 (Mt)], REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 )
+
+CO2 vs Paris Baseline % = DIVIDE ( [Total CO2 (Mt)] - [CO2 (Mt) 2015 Baseline], [CO2 (Mt) 2015 Baseline] )
+
+GDP CAGR % (since 2015) =
+VAR _y = MAX ( dim_year[year] )
+VAR _start = CALCULATE ( [Total GDP (US$)], REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 )
+VAR _end = CALCULATE ( [Total GDP (US$)], REMOVEFILTERS ( dim_year ), dim_year[year] = _y )
+RETURN IF ( _y > 2015, ( _end / _start ) ^ ( 1 / ( _y - 2015 ) ) - 1 )
+
+// Tapio decoupling elasticity vs 2015: < 0.8 weak, < 0 strong decoupling
+Decoupling Elasticity =
+VAR _y = MAX ( dim_year[year] )
+VAR _co2_0 = [CO2 (Mt) 2015 Baseline]
+VAR _gdp_0 = CALCULATE ( [Total GDP (US$)], REMOVEFILTERS ( dim_year ), dim_year[year] = 2015 )
+VAR _dco2 = DIVIDE ( [Total CO2 (Mt)], _co2_0 ) - 1
+VAR _dgdp = DIVIDE ( [Total GDP (US$)], _gdp_0 ) - 1
+RETURN DIVIDE ( _dco2, _dgdp )
+
+// ---- Ranking & conditional formatting
+Renewables Rank =
+RANKX ( ALLSELECTED ( dim_country[country] ), [Renewables Share %], , DESC, DENSE )
+
+Renewables Share Colour =
+SWITCH ( TRUE (),
+    [Renewables Share %] >= 0.6, "#1a9850",
+    [Renewables Share %] >= 0.3, "#fee08b",
+    "#d73027" )
+
+// ---- Data quality KPI shown on the report's QA page
+Countries Reporting Generation =
+CALCULATE ( DISTINCTCOUNT ( fact_country_year[iso3] ),
+    NOT ISBLANK ( fact_country_year[elec_generation_twh] ) )

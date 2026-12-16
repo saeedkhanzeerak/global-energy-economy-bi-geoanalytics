@@ -1,0 +1,4 @@
+term,coef,r2,residual_morans_I,residual_p
+intercept,-2.6452,0.766,0.343,0.001
+log_gdp_pc,0.8033,0.766,0.343,0.001
+renewables_share_pct,-0.0036,0.766,0.343,0.001

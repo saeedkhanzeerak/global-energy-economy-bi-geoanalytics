@@ -1,0 +1,188 @@
+iso3,country,renewables_share_pct,lisa
+ZWE,Zimbabwe,56.1562,High-High
+PAN,Panama,60.6407,High-High
+RWA,Rwanda,49.0909,High-High
+NOR,Norway,98.4704,High-High
+NIC,Nicaragua,62.3894,High-High
+NLD,Netherlands,47.3825,High-High
+MOZ,Mozambique,83.5671,High-High
+KEN,Kenya,89.7656,High-High
+ITA,Italy,44.5498,High-High
+HND,Honduras,54.3635,High-High
+GTM,Guatemala,67.2703,High-High
+FIN,Finland,51.8891,High-High
+SWE,Sweden,69.4068,High-High
+ETH,Ethiopia,100.0,High-High
+SLV,El Salvador,87.7926,High-High
+ECU,Ecuador,73.6181,High-High
+PRY,Paraguay,100.0,High-High
+ZMB,Zambia,89.0031,High-High
+CHL,Chile,63.1402,High-High
+AGO,Angola,74.0317,High-High
+BDI,Burundi,76.0,High-High
+UGA,Uganda,97.0537,High-High
+URY,Uruguay,92.4337,High-High
+BLZ,Belize,88.8889,High-High
+CRI,Costa Rica,99.9147,High-High
+PSE,Palestine,40.0,High-Low
+CAN,Canada,65.397,High-Low
+PAK,Pakistan,33.186,Low-High
+ARG,Argentina,34.7671,Low-High
+MNG,Mongolia,9.1677,Low-High
+MEX,Mexico,20.2673,Low-High
+SOM,Somalia,19.0476,Low-High
+DJI,Djibouti,35.0,Low-High
+TZA,Tanzania,26.4901,Low-High
+BWA,Botswana,0.3096,Low-High
+BOL,Bolivia,33.3068,Low-High
+ZAF,South Africa,12.3975,Low-High
+IRN,Iran,6.4735,Low-Low
+DMA,Dominica,13.3333,Low-Low
+DOM,Dominican Rep.,17.2638,Low-Low
+OMN,Oman,4.8889,Low-Low
+ATG,Antigua and Barb.,5.5556,Low-Low
+NER,Niger,2.0619,Low-Low
+PNG,Papua New Guinea,23.6786,Low-Low
+HTI,Haiti,22.3529,Low-Low
+MRT,Mauritania,21.5311,Low-Low
+MLI,Mali,19.8003,Low-Low
+LBY,Libya,0.0296,Low-Low
+BHR,Bahrain,0.2402,Low-Low
+BRB,Barbados,8.1818,Low-Low
+IDN,Indonesia,18.5967,Low-Low
+BHS,Bahamas,0.905,Low-Low
+GRD,Grenada,0.0,Low-Low
+KWT,Kuwait,2.1279,Low-Low
+PHL,Philippines,21.4255,Low-Low
+TCA,Turks and Caicos Is.,0.0,Low-Low
+QAT,Qatar,3.5651,Low-Low
+SAU,Saudi Arabia,1.0996,Low-Low
+ARE,United Arab Emirates,8.7566,Low-Low
+KNA,St. Kitts and Nevis,4.5455,Low-Low
+LCA,Saint Lucia,2.5,Low-Low
+VCT,St. Vin. and Gren.,13.3333,Low-Low
+BMU,Bermuda,1.5625,Low-Low
+TLS,Timor-Leste,0.0,Low-Low
+PER,Peru,54.3782,Not significant
+CYP,Cyprus,20.4503,Not significant
+HRV,Croatia,70.1261,Not significant
+COD,Dem. Rep. Congo,100.0,Not significant
+TTO,Trinidad and Tobago,0.105,Not significant
+CZE,Czechia,14.6966,Not significant
+COG,Congo,23.5075,Not significant
+COM,Comoros,0.0,Not significant
+COL,Colombia,66.9901,Not significant
+CHN,China,30.6058,Not significant
+MAC,Macao,33.3333,Not significant
+CIV,Côte d'Ivoire,30.1457,Not significant
+DNK,Denmark,86.3972,Not significant
+TON,Tonga,14.2857,Not significant
+GRL,Greenland,81.9672,Not significant
+HKG,Hong Kong,0.9536,Not significant
+TGO,Togo,26.7606,Not significant
+THA,Thailand,15.6237,Not significant
+EGY,Egypt,11.7024,Not significant
+TJK,Tajikistan,94.2063,Not significant
+GNQ,Eq. Guinea,24.4755,Not significant
+EST,Estonia,48.7805,Not significant
+CHE,Switzerland,63.1654,Not significant
+FJI,Fiji,63.4783,Not significant
+SWZ,eSwatini,96.9697,Not significant
+NCL,New Caledonia,26.2136,Not significant
+FRO,Faeroe Is.,46.9388,Not significant
+TUN,Tunisia,3.9474,Not significant
+TUR,Turkey,42.0088,Not significant
+CAF,Central African Rep.,100.0,Not significant
+DZA,Algeria,0.9491,Not significant
+VNM,Vietnam,42.9408,Not significant
+VEN,Venezuela,90.3419,Not significant
+VUT,Vanuatu,25.0,Not significant
+ARM,Armenia,27.9769,Not significant
+AUS,Australia,34.8101,Not significant
+AUT,Austria,84.7563,Not significant
+AZE,Azerbaijan,6.5315,Not significant
+UZB,Uzbekistan,9.8958,Not significant
+USA,United States of America,22.6789,Not significant
+BGD,Bangladesh,1.7075,Not significant
+BLR,Belarus,3.2103,Not significant
+BEL,Belgium,33.4348,Not significant
+BEN,Benin,3.0,Not significant
+BTN,Bhutan,100.0,Not significant
+GBR,United Kingdom,46.3781,Not significant
+BIH,Bosnia and Herz.,43.0733,Not significant
+BRA,Brazil,88.9948,Not significant
+BRN,Brunei,0.0,Not significant
+BGR,Bulgaria,25.0749,Not significant
+BFA,Burkina Faso,15.9763,Not significant
+TKM,Turkmenistan,0.0307,Not significant
+MMR,Myanmar,46.4929,Not significant
+KHM,Cambodia,42.1324,Not significant
+CMR,Cameroon,73.2687,Not significant
+PYF,Fr. Polynesia,33.8028,Not significant
+CPV,Cabo Verde,28.0,Not significant
+TCD,Chad,5.5556,Not significant
+FRA,France,26.8896,Not significant
+GEO,Georgia,76.0915,Not significant
+GMB,Gambia,0.0,Not significant
+SLE,Sierra Leone,95.2381,Not significant
+LTU,Lithuania,83.7736,Not significant
+LUX,Luxembourg,89.3617,Not significant
+MKD,North Macedonia,32.0755,Not significant
+MDG,Madagascar,43.9516,Not significant
+MWI,Malawi,95.6284,Not significant
+MYS,Malaysia,19.1587,Not significant
+MDV,Maldives,7.0588,Not significant
+SYC,Seychelles,14.5161,Not significant
+MLT,Malta,13.617,Not significant
+SRB,Serbia,34.9606,Not significant
+MUS,Mauritius,17.4312,Not significant
+SEN,Senegal,16.9512,Not significant
+LBR,Liberia,57.377,Not significant
+MDA,Moldova,9.6063,Not significant
+MAR,Morocco,21.7146,Not significant
+STP,São Tomé and Principe,11.1111,Not significant
+NAM,Namibia,97.8836,Not significant
+NRU,Nauru,0.0,Not significant
+NPL,Nepal,100.0,Not significant
+ABW,Aruba,17.0,Not significant
+WSM,Samoa,40.0,Not significant
+NZL,New Zealand,89.6246,Not significant
+NGA,Nigeria,22.6784,Not significant
+RUS,Russia,17.7467,Not significant
+ROU,Romania,49.7981,Not significant
+PRT,Portugal,74.469,Not significant
+POL,Poland,27.7066,Not significant
+MNE,Montenegro,60.8592,Not significant
+GAB,Gabon,35.5212,Not significant
+LBN,Lebanon,34.0764,Not significant
+LAO,Laos,76.7113,Not significant
+DEU,Germany,54.685,Not significant
+GHA,Ghana,38.5185,Not significant
+GRC,Greece,49.8263,Not significant
+SUR,Suriname,53.1792,Not significant
+SDN,Sudan,80.9786,Not significant
+GIN,Guinea,74.5,Not significant
+GNB,Guinea-Bissau,0.0,Not significant
+GUY,Guyana,2.8986,Not significant
+LKA,Sri Lanka,48.5662,Not significant
+ESP,Spain,51.5137,Not significant
+HUN,Hungary,26.3928,Not significant
+ISL,Iceland,100.0,Not significant
+IND,India,19.2867,Not significant
+LVA,Latvia,77.7429,Not significant
+KOR,South Korea,9.5661,Not significant
+IRQ,Iraq,1.2137,Not significant
+IRL,Ireland,45.2615,Not significant
+SVK,Slovakia,22.7227,Not significant
+ISR,Israel,11.7913,Not significant
+SVN,Slovenia,40.5145,Not significant
+JAM,Jamaica,12.1593,Not significant
+JPN,Japan,22.137,Not significant
+JOR,Jordan,21.9605,Not significant
+KAZ,Kazakhstan,12.73,Not significant
+SGP,Singapore,4.5359,Not significant
+KIR,Kiribati,25.0,Not significant
+ALB,Albania,100.0,Not significant
+KGZ,Kyrgyzstan,86.4706,Not significant
+SLB,Solomon Is.,9.0909,Not significant
+AFG,Afghanistan,86.5979,Not significant
